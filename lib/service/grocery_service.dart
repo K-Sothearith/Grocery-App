@@ -14,6 +14,20 @@ class GroceryService {
     _groceries.add(grocery);
   }
 
+  void updateGrocery(Grocery grocery) {
+    final index = _groceries.indexWhere((item) => item.id == grocery.id);
+    if (index == -1) {
+      throw Exception("Cannot find grocery for id ${grocery.id}");
+    }
+    _groceries[index] = grocery;
+  }
+
+  void reorderGrocery(int oldIndex, int newIndex) {
+    RangeError.checkValidIndex(newIndex, _groceries, 'newIndex');
+    final grocery = _groceries.removeAt(oldIndex);
+    _groceries.insert(newIndex, grocery);
+  }
+
   void removeGrocery(String groceryId) {
     Grocery? grocery = _getGroceryFor(groceryId);
     if (grocery == null) {
